@@ -48,15 +48,15 @@ It measures your projects against your goals, makes abandoning a project an expl
 
 ```mermaid
 flowchart LR
-  UI[Next.js UI] -- server actions --> Data[(vault/data/*.json)]
-  UI -- enqueue --> Queue[Job queue<br/>one at a time]
-  Queue -- git clone --depth 1 --> Clones[github-projects/]
-  Queue -- spawn claude -p --> Claude[Claude Code CLI]
-  Claude -- reads --> Clones
-  Claude -- reads --> Local[Your local project]
-  Claude -- writes markdown --> Wiki[(vault/wiki/)]
-  Claude -- structured JSON --> Queue
-  Queue -- verdict / analysis --> Data
+  UI["Next.js UI"] -->|"server actions"| Data[("vault/data/*.json")]
+  UI -->|"enqueue"| Queue["Job queue (one at a time)"]
+  Queue -->|"git clone, depth 1"| Clones["github-projects/"]
+  Queue -->|"spawn claude -p"| Claude["Claude Code CLI"]
+  Claude -->|"reads"| Clones
+  Claude -->|"reads"| Local["Your local project"]
+  Claude -->|"writes markdown"| Wiki[("vault/wiki/")]
+  Claude -->|"structured JSON"| Queue
+  Queue -->|"verdict / analysis"| Data
 ```
 
 - The **app** owns `vault/data/` (JSON) and writes it atomically.
